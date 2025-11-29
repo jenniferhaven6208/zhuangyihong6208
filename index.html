@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="format-detection" content="telephone=no">
+    <title>庄怡红 - 个人简历</title>
+    <style>
+        /* 基础变量 - 移动优先 */
+        :root {
+            --primary: #4361ee;
+            --primary-light: #5a75f0;
+            --secondary: #3f37c9;
+            --accent: #4895ef;
+            --text: #2b2d42;
+            --text-light: #6c757d;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --border: #e9ecef;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-hover: 0 4px 12px rgba(0,0,0,0.12);
+            --transition: all 0.2s ease;
+        }
+
+        [data-theme="dark"] {
+            --primary: #7b8ff0;
+            --primary-light: #9aa7f2;
+            --secondary: #8075f0;
+            --accent: #7ab0f0;
+            --text: #f8f9fa;
+            --text-light: #ced4da;
+            --bg: #121212;
+            --card-bg: #1e1e1e;
+            --border: #343a40;
+            --shadow: 0 2px 8px rgba(0,0,0,0.2);
+            --shadow-hover: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        /* 重置样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* 基础样式 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            padding-top: 60px;
+            transition: var(--transition);
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0.8rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            white-space: nowrap;
+        }
+
+        .navbar-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .navbar-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text);
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--primary-light);
+            color: white;
+        }
+
+        .nav-menu {
+            display: none;
+            gap: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-menu {
+                display: flex;
+            }
+        }
+
+        /* 容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Hero区 */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .hero-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .hero-desc {
+            margin-bottom: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.9rem;
+        }
+
+        .contact-details div {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .badge {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .contact-btn-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-btn {
+            background-color: white;
+            color: var(--primary);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .contact-btn:hover {
+            background-color: var(--bg);
+        }
+
+        .phone-btn {
+            background-color: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .phone-btn:hover {
+            background-color: rgba(255,255,255,0.3);
+        }
+
+        /* 亮点成果 */
+        .highlight-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background-color: var(--primary);
+            border-radius: 2px;
+        }
+
+        .highlight-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .highlight-item {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .highlight-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .highlight-stat {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        /* Tabs组件 */
+        .tabs-container {
+            margin-bottom: 2rem;
+        }
+
+        .tabs-header {
+            display: flex;
+            gap: 0.2rem;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .tabs-header::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.2rem;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+            margin-top: 0.5rem;
+        }
+
+        .tab-panel {
+            display: none;
+        }
+
+        .tab-panel.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 经历项 */
+        .experience-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .experience-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+        }
+
+        .experience-title {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .experience-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .experience-list {
+            padding-left: 1.2rem;
+        }
+
+        .experience-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* 技能矩阵 */
+        .skills-section {
+            margin-bottom: 2rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .skill-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .skill-title {
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--primary);
+        }
+
+        .skill-item {
+            margin-bottom: 0.6rem;
+        }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background-color: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background-color: var(--accent);
+            border-radius: 4px;
+        }
+
+        /* 教育证书 */
+        .education-section {
+            margin-bottom: 2rem;
+        }
+
+        .education-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .education-info {
+            margin-bottom: 1rem;
+        }
+
+        .education-school {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+        }
+
+        .education-date {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .education-courses {
+            margin-bottom: 1rem;
+        }
+
+        .certificate-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .certificate-item {
+            background-color: var(--bg);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        /* 自我评价 */
+        .self-intro-section {
+            margin-bottom: 2rem;
+        }
+
+        .self-intro-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 1.2rem;
+            box-shadow: var(--shadow);
+            line-height: 1.8;
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        /* 返回顶部 */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 1rem;
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 打印样式 */
+        @media print {
+            .navbar, .back-to-top {
+                display: none;
+            }
+
+            body {
+                padding-top: 0;
+                background-color: white;
+                color: black;
+            }
+
+            .hero {
+                background: white;
+                color: black;
+                border: 1px solid #ddd;
+            }
+
+            .badge, .phone-btn {
+                background-color: #eee;
+                color: black;
+            }
+
+            .contact-btn {
+                border: 1px solid #ccc;
+            }
+
+            .card-bg {
+                border: 1px solid #ddd;
+            }
+        }
+
+        /* 辅助类 */
+        .visually-hidden {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* 触控友好 */
+        button, .nav-btn, .tab-btn {
+            min-height: 44px;
+            min-width: 44px;
+        }
+
+        /* 响应式调整 */
+        @media (min-width: 768px) {
+            .highlight-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                padding: 3rem 2rem;
+            }
+
+            .container {
+                padding: 2rem;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .highlight-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="navbar-title">庄怡红</div>
+        <div class="nav-menu">
+            <button class="nav-btn" onclick="scrollToSection('hero')">首页</button>
+            <button class="nav-btn" onclick="scrollToSection('highlights')">亮点</button>
+            <button class="nav-btn" onclick="scrollToSection('experience')">经历</button>
+            <button class="nav-btn" onclick="scrollToSection('skills')">技能</button>
+            <button class="nav-btn" onclick="scrollToSection('education')">教育</button>
+            <button class="nav-btn" onclick="scrollToSection('self-intro')">自我评价</button>
+        </div>
+        <div class="navbar-actions">
+            <button class="nav-btn" id="theme-toggle" aria-label="切换主题">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+            </button>
+            <button class="nav-btn" onclick="window.print()" aria-label="打印简历">打印</button>
+        </div>
+    </nav>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- Hero区 -->
+        <section id="hero" class="hero">
+            <h1 class="hero-title">庄怡红</h1>
+            <p class="hero-desc">具备市场调研、活动执行经验，擅长Excel数据整理分析，对市场策划领域充满热情，拥有良好的沟通协调能力和执行力。</p>
+            
+            <div class="contact-details">
+                <div>📞 15118161371</div>
+                <div>✉️ alexyh_0628@q9.com</div>
+            </div>
+            
+            <div class="badge-container">
+                <span class="badge">市场调研</span>
+                <span class="badge">活动策划</span>
+                <span class="badge">Excel分析</span>
+                <span class="badge">团队协作</span>
+                <span class="badge">商务英语</span>
+            </div>
+            
+            <div class="contact-btn-group">
+                <button class="contact-btn phone-btn" onclick="copyPhone()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    复制电话
+                </button>
+                <button class="contact-btn" onclick="copyEmail()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    复制邮箱
+                </button>
+            </div>
+        </section>
+
+        <!-- 亮点成果 -->
+        <section id="highlights" class="highlight-section">
+            <h2 class="section-title">亮点成果</h2>
+            <div class="highlight-list">
+                <div class="highlight-item">
+                    <p>牵头策划创新创业大赛，联动<span class="highlight-stat">3所高校+2家企业</span>，吸引<span class="highlight-stat">50+团队</span>报名，覆盖<span class="highlight-stat">800+人</span></p>
+                </div>
+                <div class="highlight-item">
+                    <p>设计调研问卷，<span class="highlight-stat">1周内</span>完成<span class="highlight-stat">510份</span>有效样本，推动活动参与率提升<span class="highlight-stat">20%</span></p>
+                </div>
+                <div class="highlight-item">
+                    <p>管理200+人垂直社区，提升活跃度至<span class="highlight-stat">60%+</span>，实现粉丝高效转化</p>
+                </div>
+                <div class="highlight-item">
+                    <p>主导双语文化节策划，吸引<span class="highlight-stat">120+师生</span>参与，满意度达<span class="highlight-stat">90%</span></p>
+                </div>
+                <div class="highlight-item">
+                    <p>优化采购流程，实现成本降低<span class="highlight-stat">12%</span>，经费透明度<span class="highlight-stat">100%</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 经历Tabs -->
+        <section id="experience" class="tabs-container">
+            <h2 class="section-title">经历</h2>
+            <div class="tabs-header" role="tablist" aria-label="经历分类">
+                <button class="tab-btn active" id="tab-campus" role="tab" aria-selected="true" aria-controls="panel-campus">校园经历</button>
+                <button class="tab-btn" id="tab-outside" role="tab" aria-selected="false" aria-controls="panel-outside">校外经历</button>
+            </div>
+            <div class="tab-content">
+                <div class="tab-panel active" id="panel-campus" role="tabpanel" aria-labelledby="tab-campus">
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <div class="experience-title">市场营销协会 干部</div>
+                            <div class="experience-date">2025-09 ~ 至今</div>
+                        </div>
+                        <ul class="experience-list">
+                            <li>牵头策划创新创业大赛，联动3所高校+2家跨境电商企业，设计“培训+导师答疑”体系，吸引50+团队报名、覆盖800+人，获校团委专题报道。</li>
+                        </ul>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <div class="experience-title">商务英语协会 干部</div>
+                            <div class="experience-date">2025-09 ~ 至今</div>
+                        </div>
+                        <ul class="experience-list">
+                            <li>主导策划双语文化节，统筹主题设计、团队协调及现场执行，融入英文戏剧展演等特色环节，最终吸引120+师生参与，满意度90%，获协会“优秀活动策划”表彰。</li>
+                            <li>协助协会物资采购与经费管理工作，通过比价筛选供应商、制定经费使用台账，实现采购成本降低12%、经费使用透明度100%。</li>
+                        </ul>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <div class="experience-title">教务处办公室助理</div>
+                            <div class="experience-date">2025-09 ~ 至今</div>
+                        </div>
+                        <ul class="experience-list">
+                            <li>负责教务文件、数据处理，统筹考试与活动，省15%经费，保障事务高效，曾因工作细致深受老师好评。</li>
+                            <li>参与“校园生活服务优化”调研，设计15题结构化问卷，1周内完成510份有效样本回收，输出的调研结论推动活动参与率提升20%。</li>
+                            <li>组队参与商务英语谈判大赛，获校级二等奖。</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="tab-panel" id="panel-outside" role="tabpanel" aria-labelledby="tab-outside">
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <div class="experience-title">驾校项目 业务拓展员</div>
+                            <div class="experience-date">校企合作</div>
+                        </div>
+                        <ul class="experience-list">
+                            <li>通过地推宣讲、社群推广挖掘客户，开学至今已达成10+单成交，助力项目提升业务量。</li>
+                        </ul>
+                    </div>
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <div class="experience-title">视频号管理（阿文office）</div>
+                            <div class="experience-date">自主项目</div>
+                        </div>
+                        <ul class="experience-list">
+                            <li>搭建管理200+人的垂直社区，通过优质内容输出与互动活动策划，提升社区活跃度至60%+，实现粉丝从内容消费到社群沉淀的高效转化。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 技能矩阵 -->
+        <section id="skills" class="skills-section">
+            <h2 class="section-title">技能特长</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3 class="skill-title">工具应用</h3>
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>Office/WPS</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>Excel数据分析</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>问卷设计</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3 class="skill-title">协作与执行</h3>
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>沟通协调</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>活动执行</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>多任务处理</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3 class="skill-title">语言适配</h3>
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>商务英语沟通</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>对外信息对接</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-label">
+                            <span>双语活动组织</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 75%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 教育与证书 -->
+        <section id="education" class="education-section">
+            <h2 class="section-title">教育与证书</h2>
+            <div class="education-card">
+                <div class="education-info">
+                    <div class="education-school">广州商学院</div>
+                    <div class="education-date">2025-09 ~ 至今</div>
+                </div>
+                <div class="education-courses">
+                    <h4>主修课程：</h4>
+                    <p>综合英语、英语口语、英语听力、英语阅读、英语写作等。</p>
+                </div>
+                <div>
+                    <h4>证书：</h4>
+                    <div class="certificate-list">
+                        <span class="certificate-item">阿里人工智能训练师（初级）</span>
+                        <span class="certificate-item">人工智能训练师（高级）</span>
+                        <span class="certificate-item">亚马逊生成式AI商业应用技能证书</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 自我评价 -->
+        <section id="self-intro" class="self-intro-section">
+            <h2 class="section-title">自我评价</h2>
+            <div class="self-intro-card">
+                <p>本人性格开朗，待人热情，正直细心，责任心强；吃苦耐劳；善于面对挑战，具备市场调研、活动执行的基础经验，掌握 Excel 完成数据整理分析；对市场策划相关领域充满热情，具备积极主动的学习意识，能快速适应快节奏工作，期待以细致的执行力支撑市场相关业务落地。</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2025 庄怡红 - 个人简历 | 最后更新：2025年11月</p>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top" id="back-to-top" onclick="scrollToTop()" aria-label="返回顶部">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <script defer>
+        // 简历数据（防爬虫处理）
+        const resume = {
+            name: "庄怡红",
+            contact: {
+                phone: "15118161371",
+                email: "alexyh_0628" + "@" + "q9.com"
+            }
+        };
+
+        // 主题切换
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlElement = document.documentElement;
+        
+        // 检查本地存储的主题偏好
+        if (localStorage.getItem('theme') === 'dark' || 
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlElement.setAttribute('data-theme', 'dark');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            if (htmlElement.getAttribute('data-theme') === 'dark') {
+                htmlElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+            } else {
+                htmlElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        // Tabs切换功能
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // 移除所有active类
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.setAttribute('aria-selected', 'false');
+                });
+                
+                // 添加active类到当前按钮
+                button.classList.add('active');
+                button.setAttribute('aria-selected', 'true');
+                
+                // 隐藏所有面板
+                const panels = document.querySelectorAll('.tab-panel');
+                panels.forEach(panel => panel.classList.remove('active'));
+                
+                // 显示对应面板
+                const panelId = button.getAttribute('aria-controls');
+                document.getElementById(panelId).classList.add('active');
+            });
+            
+            // 键盘支持
+            button.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') {
+                    const nextButton = button.nextElementSibling || tabButtons[0];
+                    nextButton.focus();
+                    nextButton.click();
+                } else if (e.key === 'ArrowLeft') {
+                    const prevButton = button.previousElementSibling || tabButtons[tabButtons.length - 1];
+                    prevButton.focus();
+                    prevButton.click();
+                }
+            });
+        });
+
+        // 平滑滚动
+        function scrollToSection(id) {
+            const section = document.getElementById(id);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 返回顶部
+        const backToTopButton = document.getElementById('back-to-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+        
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 复制联系方式
+        function copyPhone() {
+            const phone = resume.contact.phone;
+            navigator.clipboard.writeText(phone).then(() => {
+                alert('电话已复制：' + phone);
+            }).catch(err => {
+                const tempInput = document.createElement('input');
+                tempInput.value = phone;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                alert('电话已复制：' + phone);
+            });
+        }
+
+        function copyEmail() {
+            const email = resume.contact.email;
+            navigator.clipboard.writeText(email).then(() => {
+                alert('邮箱已复制：' + email);
+            }).catch(err => {
+                const tempInput = document.createElement('input');
+                tempInput.value = email;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                alert('邮箱已复制：' + email);
+            });
+        }
+
+        // 打印样式优化
+        if (window.matchMedia) {
+            const mediaQueryList = window.matchMedia('print');
+            mediaQueryList.addEventListener('change', (mql) => {
+                if (!mql.matches) {
+                    document.body.style.removeProperty('background-color');
+                    document.body.style.removeProperty('color');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
